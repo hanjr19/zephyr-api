@@ -5,7 +5,7 @@ import java.io.IOException;
 import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -31,16 +31,16 @@ public class WebSecurityConfig {
 	@Bean
 	protected SecurityFilterChain configure(HttpSecurity httpSecurity) throws Exception{
 		httpSecurity
-			.cors().and()
-			.csfr().disable()
-			.httpBasic().disable()
-			.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
-			.authorizeRequests()
-			.antMatchers("/","/api/vi/auth/**","/api/v1/search/**","/file/**").permitAll()
-			.antMatchers(HttpMethod.GET,"/api/vi/board/**","/api/vi/user/*").permitAll()
-			.anyRequest().authenticated().and()
-			.exceptionHandling().authenticationEntryPoint(new FailedAuthenticationEntryPoint());
-		
+			.cors(Customizer.withDefaults())
+			.csrf(csrf -> csrf.disable())
+			.httpBasic(httpBasic -> httpBasic.disable())
+			.sessionManagement(session -> session
+					.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+			.authorizeHttpRequests(auth -> auth
+					.requestMatchers("/","/api/vi/auth/**","/api/v1/search/**","/file/**").permitAll()
+					.requestMatchers(HttpMethod.GET,"/api/vi/board/**","/api/vi/user/*").permitAll()
+					.anyRequest().authenticated())
+			.exceptionHandling(ex -> ex.authenticationEntryPoint(new FailedAuthenticationEntryPoint()));
 		httpSecurity.addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class);
 		
 		return httpSecurity.build();
