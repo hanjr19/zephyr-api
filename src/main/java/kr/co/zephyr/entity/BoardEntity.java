@@ -27,5 +27,4 @@ public class BoardEntity{
 	private int viewCount;
 	private String writerEmail;
 	
-	
 }
