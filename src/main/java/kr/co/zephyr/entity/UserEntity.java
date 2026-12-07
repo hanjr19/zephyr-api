@@ -3,6 +3,7 @@ package kr.co.zephyr.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import kr.co.zephyr.dto.request.auth.SignUpRequestDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,5 +24,15 @@ public class UserEntity {
 	private String address;
 	private String addressDetail;
 	private String profileImage;
+	private boolean agreedPersonal;
 	
+	public UserEntity(SignUpRequestDto dto) {
+		this.email = dto.getEmail();
+		this.password = dto.getPassword();
+		this.nickname = dto.getNickName();
+		this.telNumber = dto.getTelNumber();
+		this.address = dto.getAddress();
+		this.addressDetail = dto.getAddressDetail();
+		this.agreedPersonal = dto.getAgreedPersonal();
+	}
 }

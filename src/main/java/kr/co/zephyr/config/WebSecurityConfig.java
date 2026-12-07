@@ -2,8 +2,8 @@ package kr.co.zephyr.config;
 
 import java.io.IOException;
 
-import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -19,7 +19,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.co.zephyr.filter.JwtAuthenticationFilter;
 
-@Configurable
+@Configuration
 @EnableWebSecurity
 public class WebSecurityConfig {
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -37,8 +37,8 @@ public class WebSecurityConfig {
 			.sessionManagement(session -> session
 					.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.authorizeHttpRequests(auth -> auth
-					.requestMatchers("/","/api/vi/auth/**","/api/v1/search/**","/file/**").permitAll()
-					.requestMatchers(HttpMethod.GET,"/api/vi/board/**","/api/vi/user/*").permitAll()
+					.requestMatchers("/","/api/v1/auth/**","/api/v1/search/**","/file/**").permitAll()
+					.requestMatchers(HttpMethod.GET,"/api/v1/board/**","/api/v1/user/*").permitAll()
 					.anyRequest().authenticated())
 			.exceptionHandling(ex -> ex.authenticationEntryPoint(new FailedAuthenticationEntryPoint()));
 		httpSecurity.addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class);
