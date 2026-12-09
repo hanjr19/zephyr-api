@@ -8,6 +8,7 @@ public class ZephyrApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ZephyrApplication.class, args);
+		//진정 개같이 고생했다.
 	}
 
 }
