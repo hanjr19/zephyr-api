@@ -20,7 +20,7 @@ import io.jsonwebtoken.security.Keys;
 @Component
 public class JwtProvider {
 	
-	@Value("${secretKey")
+	@Value("${secretKey}")
 	private String secretKey;
 	
 	private SecretKey getSigningKey() {

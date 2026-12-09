@@ -55,7 +55,7 @@ public class AuthServiceImplement implements AuthService {
 			boolean existedEmail = userRepository.existsByEmail(email);
 			if ( existedEmail ) return SignUpResponseDto.duplicateEmail();
 			
-			String nickname = dto.getNickName();
+			String nickname = dto.getNickname();
 			boolean existedNickName = userRepository.existsByNickname(nickname);
 			if ( existedNickName ) return SignUpResponseDto.duplicateNickName();
 			

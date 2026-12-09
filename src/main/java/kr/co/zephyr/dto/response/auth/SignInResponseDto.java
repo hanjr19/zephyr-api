@@ -6,7 +6,9 @@ import org.springframework.http.ResponseEntity;
 import kr.co.zephyr.common.ResponseCode;
 import kr.co.zephyr.common.ResponseMessage;
 import kr.co.zephyr.dto.response.ResponseDto;
+import lombok.Getter;
 
+@Getter
 public class SignInResponseDto extends ResponseDto{
 	
 	private String token;

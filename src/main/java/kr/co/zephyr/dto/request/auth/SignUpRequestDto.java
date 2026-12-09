@@ -25,7 +25,7 @@ public class SignUpRequestDto {
 	private String password;
 	
 	@NotBlank
-	private String nickName;
+	private String nickname;
 	
 	@NotBlank @Pattern(regexp="^[0-9]{11,13}$")
 	private String telNumber;
