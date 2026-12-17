@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import kr.co.zephyr.entity.ImageEntity;
 
 @Repository
-public interface imageRepository extends JpaRepository<ImageEntity,Integer> {
+public interface ImageRepository extends JpaRepository<ImageEntity,Integer> {
 
 }
